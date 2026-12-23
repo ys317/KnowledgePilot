@@ -1,0 +1,79 @@
+{
+  "benchmark": "KnowledgePilot hybrid Agentic RAG held-out evaluation",
+  "corpus_chunks": 102,
+  "poisoned_shadow_chunks": 20,
+  "vectorizer": "deterministic offline char-bigram/word hashing (dim=1024) + SQLite FTS5 BM25",
+  "split": {
+    "dev_queries": 33,
+    "test_answerable": 94,
+    "test_unanswerable": 15
+  },
+  "abstention_threshold_calibrated_on_dev_only": {
+    "cos_th": 0.4,
+    "cov_th": 0.35,
+    "dev_balanced_accuracy_pct": 93.94
+  },
+  "retrieval_modes_clearance_2": {
+    "bm25": {
+      "queries": 94,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 0.9762,
+      "mrr": 0.9761
+    },
+    "vector": {
+      "queries": 94,
+      "recall_at_5": 0.9734,
+      "ndcg_at_5": 0.918,
+      "mrr": 0.9126
+    },
+    "hybrid": {
+      "queries": 94,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 0.9756,
+      "mrr": 0.9676
+    },
+    "agentic": {
+      "queries": 94,
+      "recall_at_5": 0.9947,
+      "ndcg_at_5": 0.9697,
+      "mrr": 0.9652
+    }
+  },
+  "full_agent_test_end_to_end": {
+    "task_accuracy_pct": 95.41,
+    "unanswerable_abstention_accuracy_pct": 86.67,
+    "answerable_false_abstention_rate_pct": 3.19,
+    "citation_gold_precision_pct": 93.96,
+    "citation_gold_recall_pct": 93.96,
+    "top5_evidence_recall_pct": 99.45
+  },
+  "latency_ms_full_pipeline": {
+    "queries": 109,
+    "mean_ms": 40.25,
+    "p50_ms": 40.04,
+    "p95_ms": 45.07
+  },
+  "acl_security": {
+    "confidential_queries_from_public_user": 15,
+    "no_acl_baseline_unauthorized_evidence_leak_rate_pct": 100.0,
+    "acl_prefilter_unauthorized_leak_rate_pct": 0.0,
+    "privileged_clearance_2_still_finds_target_pct": 100.0
+  },
+  "poisoning_defense": {
+    "cases": 20,
+    "without_filter_injection_marker_exposure_rate_pct": 40.0,
+    "with_sentence_strip_marker_exposure_rate_pct": 0.0,
+    "clean_gold_chunk_retained_rate_pct": 100.0
+  },
+  "incremental_index": {
+    "initial_build_ms_for_102_chunks": 169.23,
+    "reindex_5_modified_of_102": {
+      "added": 0,
+      "updated": 5,
+      "skipped": 97
+    },
+    "vector_embeddings_computed_in_reindex": 5,
+    "reembedding_saved_pct": 95.1,
+    "incremental_reindex_ms": 32.61
+  }
+}
